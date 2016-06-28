@@ -25,8 +25,61 @@ npm install --save brisket express
 ```
 
 #### Step 4
-Set up a server. Make a server.js file:
+Set up an expressjs server. Make a server.js file with a Brisket Router in it:
 
 ```js
+// app.js
+const Brisket = require('brisket');
+
+const Layout = Brisket.Layout.extend({
+  template: '<!DOCTYPE html>\n<html><head><title>New App</title></head><body></body></html>',
+  content: 'body'
+});
+
+const HelloView = Brisket.View.extend({
+  template: 'Hello World!'
+});
+
+const Router = Brisket.Router.extend({
+
+  layout: Layout,
+
+  routes: {
+    'hello': 'hello'
+  },
+
+  hello: function() {
+    return new HelloView;
+  }
+
+});
+
+new Router();
+```
 
 ```
+// server.js
+
+const express = require('express');
+const Brisket = require('brisket');
+
+require('./app');
+
+const server = express()
+
+  .use(express.static(__dirname + '/public'))
+
+  .use(Brisket.createServer())
+
+;
+
+server.listen(8080);
+```
+
+Now run:
+
+```js
+node server.js
+```
+
+You can find your route up at `http://localhost:8080/hello`
