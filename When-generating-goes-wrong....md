@@ -25,7 +25,7 @@ npm install --save brisket express
 ```
 
 #### Step 4
-Set up an expressjs server. Make a server.js file with a Brisket Router in it:
+Make a Brisket app:
 
 ```js
 // app.js
@@ -56,6 +56,9 @@ const Router = Brisket.Router.extend({
 
 new Router();
 ```
+
+#### Step 5
+Make an express engine to serve it:
 
 ```
 // server.js
